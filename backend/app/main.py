@@ -21,6 +21,7 @@ from app.api.v1 import (
     exports,
     health,
     insights,
+    planning,
     telemetry,
     zone_compare,
 )
@@ -94,6 +95,7 @@ def create_app() -> FastAPI:
         db_diagnostics,
         advisors,
         insights,
+        planning,
     ):
         app.include_router(module.router, prefix="/api/v1")
 

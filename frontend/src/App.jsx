@@ -8,20 +8,24 @@ import {
   Cpu,
   Flame,
   LayoutDashboard,
+  Lock,
   Map as MapIcon,
   Menu,
   Sliders,
+  TrendingUp,
   Wind,
   Zap,
 } from 'lucide-react';
 import { api, buildWsUrl } from './services/api';
 import { DataBadge, KpiCard } from './components/Common';
+import { AuthModal } from './components/AuthModal';
 import { CityTwin3D } from './components/CityTwin3D';
 import { CityMapOSM } from './components/CityMapOSM';
 import { DomainView } from './views/DomainView';
 import { EmergencyView } from './views/EmergencyView';
 import { SimulationLab } from './views/SimulationLab';
 import { AssistantView } from './views/AssistantView';
+import { ForecastView } from './views/ForecastView';
 import { ModelsView } from './views/ModelsView';
 import { computeOverallStatus, riskBadgeClass } from './utils/metrics';
 
@@ -34,6 +38,7 @@ const NAV = [
   { id: 'pollution', label: 'Air Quality', icon: Wind },
   { id: 'energy', label: 'Smart Energy', icon: Zap },
   { id: 'emergency', label: 'Emergency Sim', icon: Flame },
+  { id: 'forecast', label: 'ML Forecaster', icon: TrendingUp },
   { id: 'simulation', label: 'Simulation Lab', icon: Sliders },
   { id: 'assistant', label: 'AI Assistant', icon: Bot },
   { id: 'models', label: 'ML Models', icon: Cpu },
@@ -46,6 +51,8 @@ export default function App() {
   const [layer, setLayer] = useState('traffic');
   const [selectedCode, setSelectedCode] = useState('HITEC');
   const [wsConnected, setWsConnected] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -59,9 +66,7 @@ export default function App() {
       ws.onmessage = (event) => {
         try {
           const msg = JSON.parse(event.data);
-          if (msg.type === 'snapshot' && msg.payload) {
-            setSnapshot(msg.payload);
-          }
+          if (msg.type === 'snapshot' && msg.payload) setSnapshot(msg.payload);
         } catch {
           // ignore malformed frame
         }
@@ -134,6 +139,13 @@ export default function App() {
               <Activity className={`w-3.5 h-3.5 ${wsConnected ? 'text-emerald-400' : 'text-amber-400'}`} />
               {wsConnected ? 'Live WS' : 'REST Polling'}
             </span>
+            <button
+              onClick={() => setAuthOpen(true)}
+              className="px-2.5 py-1 rounded-lg border border-borderline bg-panel hover:border-cyan-500/40 text-slate-200 flex items-center gap-1.5"
+            >
+              <Lock className="w-3.5 h-3.5 text-cyan-400" />
+              {user ? user.role : 'Sign In'}
+            </button>
           </div>
         </header>
 
@@ -174,12 +186,7 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-                <CityTwin3D
-                  zones={zones}
-                  activeLayer={layer}
-                  selectedCode={selectedCode}
-                  onSelectZone={setSelectedCode}
-                />
+                <CityTwin3D zones={zones} activeLayer={layer} selectedCode={selectedCode} onSelectZone={setSelectedCode} />
               </div>
 
               <div className="control-panel p-4 space-y-3">
@@ -224,15 +231,16 @@ export default function App() {
             </div>
           )}
 
-          {['traffic', 'flood', 'pollution', 'energy'].includes(tab) && (
-            <DomainView mode={tab} zones={zones} />
-          )}
+          {['traffic', 'flood', 'pollution', 'energy'].includes(tab) && <DomainView mode={tab} zones={zones} />}
           {tab === 'emergency' && <EmergencyView zones={zones} />}
+          {tab === 'forecast' && <ForecastView zones={zones} />}
           {tab === 'simulation' && <SimulationLab />}
           {tab === 'assistant' && <AssistantView />}
           {tab === 'models' && <ModelsView />}
         </main>
       </div>
+
+      <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} user={user} onAuthChange={setUser} />
     </div>
   );
 }

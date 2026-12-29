@@ -11,6 +11,7 @@ import {
   Flame,
   GitCompare,
   LayoutDashboard,
+  Leaf,
   Lightbulb,
   Lock,
   Map as MapIcon,
@@ -35,6 +36,7 @@ import { AlertsView } from './views/AlertsView';
 import { CompareView } from './views/CompareView';
 import { ExplainabilityView } from './views/ExplainabilityView';
 import { AdvisorsView } from './views/AdvisorsView';
+import { PlanningView } from './views/PlanningView';
 import { DbDiagnosticsView } from './views/DbDiagnosticsView';
 import { ModelsView } from './views/ModelsView';
 import { computeOverallStatus, riskBadgeClass } from './utils/metrics';
@@ -53,6 +55,7 @@ const NAV = [
   { id: 'forecast', label: 'ML Forecaster', icon: TrendingUp },
   { id: 'explain', label: 'Explainable AI', icon: Sparkles },
   { id: 'advisors', label: 'Advisors', icon: Lightbulb },
+  { id: 'planning', label: 'Urban Planning', icon: Leaf },
   { id: 'simulation', label: 'Simulation Lab', icon: Sliders },
   { id: 'assistant', label: 'AI Assistant', icon: Bot },
   { id: 'models', label: 'ML Models', icon: Cpu },
@@ -253,6 +256,7 @@ export default function App() {
           {tab === 'forecast' && <ForecastView zones={zones} />}
           {tab === 'explain' && <ExplainabilityView />}
           {tab === 'advisors' && <AdvisorsView />}
+          {tab === 'planning' && <PlanningView />}
           {tab === 'simulation' && <SimulationLab />}
           {tab === 'assistant' && <AssistantView />}
           {tab === 'models' && <ModelsView />}

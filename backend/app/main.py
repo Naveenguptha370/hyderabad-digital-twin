@@ -9,7 +9,20 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.v1 import ai_simulation, assistant, auth, city, emergency, health, telemetry
+from app.api.v1 import (
+    advisors,
+    ai_simulation,
+    alerts,
+    assistant,
+    auth,
+    city,
+    db_diagnostics,
+    emergency,
+    exports,
+    health,
+    telemetry,
+    zone_compare,
+)
 from app.core.config import get_settings
 from app.core.database import SessionLocal, engine
 from app.core.migrations import run_migrations
@@ -66,13 +79,21 @@ def create_app() -> FastAPI:
     async def value_error_handler(_request: Request, exc: ValueError):
         return JSONResponse(status_code=400, content={"detail": str(exc)})
 
-    app.include_router(health.router, prefix="/api/v1")
-    app.include_router(auth.router, prefix="/api/v1")
-    app.include_router(city.router, prefix="/api/v1")
-    app.include_router(telemetry.router, prefix="/api/v1")
-    app.include_router(emergency.router, prefix="/api/v1")
-    app.include_router(ai_simulation.router, prefix="/api/v1")
-    app.include_router(assistant.router, prefix="/api/v1")
+    for module in (
+        health,
+        auth,
+        city,
+        telemetry,
+        emergency,
+        ai_simulation,
+        assistant,
+        alerts,
+        exports,
+        zone_compare,
+        db_diagnostics,
+        advisors,
+    ):
+        app.include_router(module.router, prefix="/api/v1")
 
     @app.get("/")
     def root():

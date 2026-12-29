@@ -1,0 +1,65 @@
+name: Hyderabad Digital Twin CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    name: Backend (FastAPI + SQLite + Scikit-learn)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Compile-check Python sources
+        run: python -m compileall -q backend/app backend/scripts
+
+      - name: Run backend pytest suite
+        run: pytest tests/backend -v
+
+      - name: Verify SQLite seeding and online backup CLI
+        env:
+          PYTHONPATH: backend
+          SQLITE_DB_PATH: /tmp/ci_hyderabad.db
+          SQLITE_BACKUP_DIR: /tmp/ci_backups
+        run: |
+          python -m scripts.seed_db
+          python -m scripts.backup_db
+          ls -la /tmp/ci_backups
+
+  frontend-build-and-test:
+    name: Frontend (React + Tailwind + Three.js + Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Vitest unit tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build

@@ -1,17 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import {
   Activity,
+  AlertTriangle,
   Bot,
   Box,
   Car,
   CloudRain,
   Cpu,
   Flame,
+  GitCompare,
   LayoutDashboard,
+  Lightbulb,
   Lock,
   Map as MapIcon,
   Menu,
   Sliders,
+  Sparkles,
   TrendingUp,
   Wind,
   Zap,
@@ -26,6 +30,10 @@ import { EmergencyView } from './views/EmergencyView';
 import { SimulationLab } from './views/SimulationLab';
 import { AssistantView } from './views/AssistantView';
 import { ForecastView } from './views/ForecastView';
+import { AlertsView } from './views/AlertsView';
+import { CompareView } from './views/CompareView';
+import { ExplainabilityView } from './views/ExplainabilityView';
+import { AdvisorsView } from './views/AdvisorsView';
 import { ModelsView } from './views/ModelsView';
 import { computeOverallStatus, riskBadgeClass } from './utils/metrics';
 
@@ -38,7 +46,11 @@ const NAV = [
   { id: 'pollution', label: 'Air Quality', icon: Wind },
   { id: 'energy', label: 'Smart Energy', icon: Zap },
   { id: 'emergency', label: 'Emergency Sim', icon: Flame },
+  { id: 'alerts', label: 'Active Alerts', icon: AlertTriangle },
+  { id: 'compare', label: 'Zone Compare', icon: GitCompare },
   { id: 'forecast', label: 'ML Forecaster', icon: TrendingUp },
+  { id: 'explain', label: 'Explainable AI', icon: Sparkles },
+  { id: 'advisors', label: 'Advisors', icon: Lightbulb },
   { id: 'simulation', label: 'Simulation Lab', icon: Sliders },
   { id: 'assistant', label: 'AI Assistant', icon: Bot },
   { id: 'models', label: 'ML Models', icon: Cpu },
@@ -233,7 +245,11 @@ export default function App() {
 
           {['traffic', 'flood', 'pollution', 'energy'].includes(tab) && <DomainView mode={tab} zones={zones} />}
           {tab === 'emergency' && <EmergencyView zones={zones} />}
+          {tab === 'alerts' && <AlertsView />}
+          {tab === 'compare' && <CompareView zones={zones} />}
           {tab === 'forecast' && <ForecastView zones={zones} />}
+          {tab === 'explain' && <ExplainabilityView />}
+          {tab === 'advisors' && <AdvisorsView />}
           {tab === 'simulation' && <SimulationLab />}
           {tab === 'assistant' && <AssistantView />}
           {tab === 'models' && <ModelsView />}

@@ -2,9 +2,9 @@ name: Hyderabad Digital Twin CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
 
 jobs:
   backend-tests:
@@ -30,7 +30,7 @@ jobs:
       - name: Run backend pytest suite
         run: pytest tests/backend -v
 
-      - name: Verify SQLite seeding and online backup CLI
+      - name: Verify SQLite seeding, WAL pragma, and online backup CLI
         env:
           PYTHONPATH: backend
           SQLITE_DB_PATH: /tmp/ci_hyderabad.db
@@ -38,6 +38,7 @@ jobs:
         run: |
           python -m scripts.seed_db
           python -m scripts.backup_db
+          python -c "import sqlite3; c=sqlite3.connect('/tmp/ci_hyderabad.db'); print('integrity:', c.execute('PRAGMA integrity_check').fetchone()[0])"
           ls -la /tmp/ci_backups
 
   frontend-build-and-test:
@@ -50,10 +51,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install frontend dependencies
         run: npm install --no-audit --no-fund

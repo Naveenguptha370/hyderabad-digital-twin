@@ -5,7 +5,7 @@ def test_register_login_and_me_flow(client):
     reg = client.post(
         "/api/v1/auth/register",
         json={
-            "email": "newplanner@hyderabaddt.local",
+            "email": "newplanner@hyderabaddt.org",
             "full_name": "New Planner",
             "password": "SafePassword123!",
             "role": "analyst",
@@ -16,11 +16,11 @@ def test_register_login_and_me_flow(client):
 
     me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert me.status_code == 200
-    assert me.json()["email"] == "newplanner@hyderabaddt.local"
+    assert me.json()["email"] == "newplanner@hyderabaddt.org"
 
     bad = client.post(
         "/api/v1/auth/login",
-        json={"email": "newplanner@hyderabaddt.local", "password": "wrong"},
+        json={"email": "newplanner@hyderabaddt.org", "password": "wrong"},
     )
     assert bad.status_code == 401
 

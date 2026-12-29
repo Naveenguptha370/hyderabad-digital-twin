@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: radial-gradient(circle at top right, #0e1d36 0%, #060a14 55%);
+  min-height: 100vh;
+}
+
+.control-panel {
+  @apply bg-panel/90 border border-borderline rounded-xl backdrop-blur-md shadow-lg;
+}
+
+.leaflet-container {
+  background: #081020;
+  border-radius: 0.75rem;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #243656;
+  border-radius: 9999px;
+}

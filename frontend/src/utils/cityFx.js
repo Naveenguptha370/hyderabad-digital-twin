@@ -18,9 +18,11 @@ export function generateRainPositions(count = 100, spread = 80, height = 45) {
 
 export function interpolateCorridorPoint(start, end, progress) {
   const t = Math.max(0, Math.min(1, progress));
+  const sy = start.y ?? 0.4;
+  const ey = end.y ?? 0.4;
   return {
     x: start.x + (end.x - start.x) * t,
-    y: (start.y || 0.4) + ((end.y || 0.4) - (start.y || 0.4)) * t,
+    y: sy + (ey - sy) * t,
     z: start.z + (end.z - start.z) * t,
   };
 }

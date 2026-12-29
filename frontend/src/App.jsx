@@ -7,6 +7,7 @@ import {
   Car,
   CloudRain,
   Cpu,
+  Database,
   Flame,
   GitCompare,
   LayoutDashboard,
@@ -34,6 +35,7 @@ import { AlertsView } from './views/AlertsView';
 import { CompareView } from './views/CompareView';
 import { ExplainabilityView } from './views/ExplainabilityView';
 import { AdvisorsView } from './views/AdvisorsView';
+import { DbDiagnosticsView } from './views/DbDiagnosticsView';
 import { ModelsView } from './views/ModelsView';
 import { computeOverallStatus, riskBadgeClass } from './utils/metrics';
 
@@ -54,6 +56,7 @@ const NAV = [
   { id: 'simulation', label: 'Simulation Lab', icon: Sliders },
   { id: 'assistant', label: 'AI Assistant', icon: Bot },
   { id: 'models', label: 'ML Models', icon: Cpu },
+  { id: 'db', label: 'SQLite Health', icon: Database },
 ];
 
 export default function App() {
@@ -253,6 +256,7 @@ export default function App() {
           {tab === 'simulation' && <SimulationLab />}
           {tab === 'assistant' && <AssistantView />}
           {tab === 'models' && <ModelsView />}
+          {tab === 'db' && <DbDiagnosticsView />}
         </main>
       </div>
 

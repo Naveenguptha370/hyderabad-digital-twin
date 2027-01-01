@@ -1,0 +1,16 @@
+name: Feature Request
+description: Propose a new simulation or UI enhancement for Hyderabad Digital Twin.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem or Motivation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+    validations:
+      required: true
